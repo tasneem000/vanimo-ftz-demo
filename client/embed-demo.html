@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embed demo — Vanimo FTZ chat widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Outfit, system-ui, sans-serif;
+        background: #f7f8fa;
+        color: #07111f;
+      }
+      header {
+        padding: 1.25rem 2rem;
+        background: rgba(7, 17, 31, 0.92);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: #9aabc0;
+      }
+      header strong {
+        font-family: Syne, system-ui, sans-serif;
+        color: #fff;
+      }
+      main {
+        padding: 3rem 2rem;
+        max-width: 48rem;
+      }
+      h1 {
+        font-family: Syne, system-ui, sans-serif;
+        font-size: 2rem;
+        margin: 0 0 1rem;
+        letter-spacing: -0.02em;
+      }
+      p {
+        line-height: 1.65;
+        color: #6b7a8f;
+      }
+      code {
+        background: #eef1f5;
+        padding: 0.15rem 0.4rem;
+        border-radius: 0.25rem;
+        font-size: 0.9em;
+        color: #07111f;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>vanimoftz.com.pg</strong> — embed demo (plain HTML host page)
+    </header>
+    <main>
+      <h1>Mock homepage</h1>
+      <p>
+        This page simulates your official site. The chat widget is injected via
+        script tag — same as production. Use the button in the bottom-right
+        corner.
+      </p>
+      <p>
+        Backend API:
+        <code id="api-label">http://localhost:5000/api</code>
+      </p>
+    </main>
+
+    <!-- Paste these two lines onto vanimoftz.com.pg (before </body>) -->
+    <div
+      id="vanimo-chat-root"
+      data-api-base-url="http://localhost:5000/api"
+    ></div>
+    <link rel="stylesheet" href="./vanimo-chat-widget.css" />
+    <script src="./vanimo-chat-widget.js" defer></script>
+  </body>
+</html>

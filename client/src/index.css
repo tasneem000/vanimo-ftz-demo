@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Outfit, system-ui, sans-serif;
+    color: #07111f;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #vanimo-chat-root {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    background: transparent;
+    font-family: Outfit, system-ui, sans-serif;
+    color: #07111f;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  #vanimo-chat-root > * {
+    pointer-events: auto;
+  }
+
+  #vanimo-chat-root button,
+  #vanimo-chat-root textarea,
+  #vanimo-chat-root input {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  #vanimo-chat-root button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  #vanimo-chat-root textarea {
+    font-variant-ligatures: none;
+  }
+
+  #vanimo-chat-root #chat-input {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #vanimo-chat-root #chat-input::-webkit-scrollbar,
+  #vanimo-chat-root #chat-input::-webkit-scrollbar-button,
+  #vanimo-chat-root #chat-input::-webkit-scrollbar-thumb,
+  #vanimo-chat-root #chat-input::-webkit-scrollbar-track {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  #vanimo-chat-root,
+  #vanimo-chat-root * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(7, 17, 31, 0.28) transparent;
+  }
+
+  #vanimo-chat-root *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  #vanimo-chat-root *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  #vanimo-chat-root *::-webkit-scrollbar-thumb {
+    background: rgba(7, 17, 31, 0.28);
+    border-radius: 6px;
+  }
+}
+
+@keyframes vanimo-messenger-bounce {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  28% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+#vanimo-chat-root .typing-indicator {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  min-width: 3.25rem;
+  height: 1.5rem;
+  padding: 0.15rem 0.25rem 0.15rem;
+}
+
+#vanimo-chat-root .typing-indicator span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b7a8f;
+  animation: vanimo-messenger-bounce 1.25s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+#vanimo-chat-root .typing-indicator span:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+#vanimo-chat-root .typing-indicator span:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+#vanimo-chat-root .typing-indicator span:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+#vanimo-chat-root .typing-bubble {
+  min-width: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes vanimo-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+#vanimo-chat-root .markdown-message.is-streaming::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #c9a227;
+  animation: vanimo-cursor-blink 0.9s step-end infinite;
+}
