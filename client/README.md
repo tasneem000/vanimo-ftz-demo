@@ -28,7 +28,7 @@ Set production API URL before building:
 
 ```bash
 # .env.production
-VITE_API_BASE_URL=https://your-api.example.com/api
+VITE_API_BASE_URL=https://vanimo-ftz-demo.onrender.com/api
 ```
 
 ## Embed on vanimoftz.com.pg
@@ -38,7 +38,7 @@ Upload `dist/embed/vanimo-chat-widget.js` and `vanimo-chat-widget.css` to your C
 ```html
 <div
   id="vanimo-chat-root"
-  data-api-base-url="https://your-api.example.com/api"
+  data-api-base-url="https://vanimo-ftz-demo.onrender.com/api"
 ></div>
 <link rel="stylesheet" href="/assets/vanimo-chat-widget.css" />
 <script src="/assets/vanimo-chat-widget.js" defer></script>

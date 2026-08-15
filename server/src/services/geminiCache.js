@@ -1,7 +1,11 @@
 import { GoogleGenAI } from '@google/genai';
 import { getSystemInstruction } from '../config/systemPrompt.js';
 
-export const GEMINI_MODEL_ID = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL_ID = 'gemini-3.5-flash';
+
+/** Gemini 2.5 Flash is blocked for new API projects (404). Override with GEMINI_MODEL_ID. */
+export const GEMINI_MODEL_ID =
+  process.env.GEMINI_MODEL_ID?.trim() || DEFAULT_GEMINI_MODEL_ID;
 const DISPLAY_NAME = 'vanimo-ftz-compact-v2';
 const REFRESH_BUFFER_MS = 10 * 60 * 1000;
 
@@ -114,16 +118,20 @@ export async function ensureGeminiCache() {
     cacheState = null;
 
     const msg = String(err?.message || '');
-    const isQuota =
+    const isQuotaOrDenied =
       err?.status === 429 ||
+      err?.status === 403 ||
       msg.includes('429') ||
+      msg.includes('403') ||
       msg.includes('RESOURCE_EXHAUSTED') ||
-      msg.includes('limit exceeded');
+      msg.includes('PERMISSION_DENIED') ||
+      msg.includes('limit exceeded') ||
+      msg.includes('denied access');
 
-    if (isQuota) {
+    if (isQuotaOrDenied) {
       skipCacheUntil = Date.now() + QUOTA_COOLDOWN_MS;
       console.warn(
-        `[geminiCache] Quota/tier does not allow explicit cache; skipping retries for ${Math.round(QUOTA_COOLDOWN_MS / 60000)} min. Chat will use the compact systemInstruction uncached.`,
+        `[geminiCache] Explicit cache unavailable for this project/tier; skipping retries for ${Math.round(QUOTA_COOLDOWN_MS / 60000)} min. Chat will use the compact systemInstruction uncached.`,
       );
     }
 
@@ -135,6 +143,7 @@ export async function ensureGeminiCache() {
  * Best-effort warm during server boot. Chat still works if this fails.
  */
 export async function warmGeminiCache() {
+  console.log(`[geminiCache] Using model ${GEMINI_MODEL_ID}`);
   const name = await ensureGeminiCache();
   if (!name) {
     console.warn('[geminiCache] Cache not active; generate path will send compact systemInstruction uncached.');

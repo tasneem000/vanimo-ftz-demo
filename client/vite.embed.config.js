@@ -13,7 +13,8 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     define: {
       'import.meta.env.VITE_API_BASE_URL': JSON.stringify(
-        env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+        env.VITE_API_BASE_URL ||
+          'https://vanimo-ftz-demo.onrender.com/api',
       ),
     },
     build: {
